@@ -4,10 +4,12 @@ The homepage for [satoppy.com](https://satoppy.com/) lists the sites run by Sato
 
 | Site | Address |
 | --- | --- |
+| 乙女のキモチ | <https://otome.satoppy.com/> |
 | 文章カード | <https://bunshocard.satoppy.com/> |
-| 猫のとおりみち | <https://neko.satoppy.com/> |
 | AIR WEB STUDIO | <https://airwebstudio.satoppy.com/> |
 | 便利ツール制作工房 | <https://kobo.satoppy.com/> |
+| 猫のとおりみち | <https://neko.satoppy.com/> |
+| satoppy.com | <https://satoppy.com/> |
 
 ## Preview
 
@@ -33,6 +35,6 @@ After merging into `main`, update your local copy. For the initial switch, use W
 1. In `public_html/neko.satoppy.com/.htaccess`, remove the old rules that returned HTTP 404 for the game subdomain. If this is the unmodified file from the previous deployment, delete it. Open [the game](https://neko.satoppy.com/) and check that both the street and the cat appear.
 2. Upload [index.html](index.html) to `public_html/index.html` while the old homepage routing is still active.
 3. In `public_html/.htaccess`, remove the two rules that routed the homepage and image requests to the game, along with their host conditions. If the file contains only the old repository configuration, delete it. Keep any unrelated hosting settings.
-4. Open [the homepage](https://satoppy.com/) and follow all four links.
+4. Open [the homepage](https://satoppy.com/) and follow each site link.
 
 For later link edits, upload the updated `index.html`. If a domain serves `/index.html` but not `/`, check its default document setting in the hosting control panel.
