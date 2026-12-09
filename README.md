@@ -11,7 +11,7 @@ The homepage for [satoppy.com](https://satoppy.com/) lists the sites run by Sato
 
 ## Preview
 
-Open [index.html](index.html) in a browser. The page is self-contained. Its links point to the live sites.
+Open [index.html](index.html) in a browser. Keep the `images/` folder next to it so the favicon loads. Its links point to the live sites.
 
 ## Adding a site
 
@@ -31,7 +31,7 @@ Game images use `https://neko.satoppy.com/images/`. The old `https://satoppy.com
 After merging into `main`, update your local copy. For the initial switch, use WinSCP in this order:
 
 1. In `public_html/neko.satoppy.com/.htaccess`, remove the old rules that returned HTTP 404 for the game subdomain. If this is the unmodified file from the previous deployment, delete it. Open [the game](https://neko.satoppy.com/) and check that both the street and the cat appear.
-2. Upload [index.html](index.html) to `public_html/index.html` while the old homepage routing is still active.
+2. Upload the favicon PNGs from `images/` to `public_html/images/`, then upload [index.html](index.html) to `public_html/index.html` while the old homepage routing is still active.
 3. In `public_html/.htaccess`, remove the two rules that routed the homepage and image requests to the game, along with their host conditions. If the file contains only the old repository configuration, delete it. Keep any unrelated hosting settings.
 4. Open [the homepage](https://satoppy.com/) and follow all four links.
 
