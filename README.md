@@ -4,7 +4,7 @@ The homepage for [satoppy.com](https://satoppy.com/) lists the sites run by Sato
 
 | Site | Address |
 | --- | --- |
-| 文章カード | <https://card.satoppy.com/> |
+| 文章カード | <https://bunshocard.satoppy.com/> |
 | 猫のとおりみち | <https://neko.satoppy.com/> |
 | AIR WEB STUDIO | <https://airwebstudio.satoppy.com/> |
 | 便利ツール制作工房 | <https://kobo.satoppy.com/> |
