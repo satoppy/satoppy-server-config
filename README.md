@@ -1,24 +1,38 @@
-# Apache configuration for satoppy.com
+# satoppy.com
 
-The [Neko no Toorimichi](https://github.com/satoppy/neko-no-toorimichi) browser game lives in the `neko.satoppy.com/` directory on the server. These Apache rules let visitors play at [satoppy.com](https://satoppy.com/) while keeping the game files together in that directory.
+The homepage for [satoppy.com](https://satoppy.com/) lists the sites run by Satoppy.
 
-## Request routing
-
-| Browser request | What Apache does |
+| Site | Address |
 | --- | --- |
-| `satoppy.com/` or `satoppy.com/index.html` | Serves `neko.satoppy.com/index.html` and keeps the requested URL in the browser. |
-| `satoppy.com/images/street.png` | Serves `neko.satoppy.com/images/street.png`. The same rule serves the other game images and favicons. |
-| `neko.satoppy.com/` | Returns HTTP `404` for direct visits to the subdomain. |
+| 文章カード | <https://card.satoppy.com/> |
+| 猫のとおりみち | <https://neko.satoppy.com/> |
+| AIR WEB STUDIO | <https://airwebstudio.satoppy.com/> |
+| 便利ツール制作工房 | <https://kobo.satoppy.com/> |
 
-The image rule matches `.png` and `.svg` files directly under `images/` whose names contain letters, digits, underscores, or hyphens. The subdomain's 404 rule skips requests under `/.well-known/acme-challenge/` and `/.well-known/pki-validation/` so certificate validation can proceed.
+## Preview
+
+Open [index.html](index.html) in a browser. The page is self-contained. Its links point to the live sites.
+
+## Adding a site
+
+In `index.html`, copy one `<li>` inside `<ul class="sites">`. Update the link URL, the site name in `<strong>`, and the short description or domain in `<small>`. Add the new site to the table above.
+
+## Hosting
+
+Both domains serve static files. The web host must select `index.html` for requests to `/` (the Apache default).
+
+- `satoppy.com` serves this repository's [index.html](index.html) from `public_html/`.
+- `neko.satoppy.com` serves the [game](https://github.com/satoppy/neko-no-toorimichi) from `public_html/neko.satoppy.com/`. The game's `images/` directory stays beside its `index.html`.
+
+Game images use `https://neko.satoppy.com/images/`. The old `https://satoppy.com/images/` aliases are retired.
 
 ## Deployment
 
-After merging a change into `main`, update the local copy and use WinSCP to upload the changed configuration file to its matching location on the server.
+After merging into `main`, update your local copy. For the initial switch, use WinSCP in this order:
 
-| File in this repository | Destination on the server |
-| --- | --- |
-| [`.htaccess`](.htaccess) | `public_html/.htaccess` |
-| [`neko.satoppy.com/.htaccess`](neko.satoppy.com/.htaccess) | `public_html/neko.satoppy.com/.htaccess` |
+1. In `public_html/neko.satoppy.com/.htaccess`, remove the old rules that returned HTTP 404 for the game subdomain. If this is the unmodified file from the previous deployment, delete it. Open [the game](https://neko.satoppy.com/) and check that both the street and the cat appear.
+2. Upload [index.html](index.html) to `public_html/index.html` while the old homepage routing is still active.
+3. In `public_html/.htaccess`, remove the two rules that routed the homepage and image requests to the game, along with their host conditions. If the file contains only the old repository configuration, delete it. Keep any unrelated hosting settings.
+4. Open [the homepage](https://satoppy.com/) and follow all four links.
 
-After uploading, open the [game](https://satoppy.com/) and the [street image](https://satoppy.com/images/street.png), then check that a direct visit to `neko.satoppy.com` returns `404`.
+For later link edits, upload the updated `index.html`. If a domain serves `/index.html` but not `/`, check its default document setting in the hosting control panel.

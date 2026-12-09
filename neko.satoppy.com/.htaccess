@@ -1,4 +1,0 @@
-RewriteEngine On
-RewriteCond %{HTTP_HOST} ^neko\.satoppy\.com\.?(?::[0-9]+)?$ [NC]
-RewriteCond %{REQUEST_URI} !^/\.well-known/(?:acme-challenge|pki-validation)/
-RewriteRule ^ - [R=404,L]
