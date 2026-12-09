@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="さとっぴーが運営するサイトの一覧です。">
+  <title>さとっぴーのサイト一覧 | satoppy.com</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #faf9f5;
+      --text: #232820;
+      --muted: #585f53;
+      --line: #dedfd6;
+      --accent: #386443;
+      --highlight: #eef1e8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #181b17;
+        --text: #edf0e8;
+        --muted: #abb4a7;
+        --line: #3d473c;
+        --accent: #a9cea8;
+        --highlight: #252e24;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(28px, 7vw, 64px) 24px;
+      background: var(--page);
+      color: var(--text);
+      font: 400 16px/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 470px;
+      margin-inline: auto;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(32px, 6vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -.05em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sites {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sites li { border-top: 1px solid var(--line); }
+
+    .sites a {
+      display: block;
+      padding: 10px 8px;
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .sites strong { display: block; font-weight: 600; }
+    .sites small { display: block; color: var(--muted); font-size: 13px; }
+
+    @media (hover: hover) {
+      .sites a:hover { background: var(--highlight); }
+      .sites a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+    }
+
+    .sites a:focus-visible {
+      background: var(--highlight);
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .sites a:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; }
+    .sites a:active { background: var(--highlight); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>satoppy.com</h1>
+      <p id="sites-heading">さとっぴーのサイト一覧</p>
+    </header>
+    <nav aria-labelledby="sites-heading">
+      <ul class="sites">
+        <li>
+          <a href="https://card.satoppy.com/">
+            <strong>文章カード</strong>
+            <small>card.satoppy.com</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://neko.satoppy.com/">
+            <strong>猫のとおりみち</strong>
+            <small>neko.satoppy.com</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://airwebstudio.satoppy.com/">
+            <strong>AIR WEB STUDIO</strong>
+            <small>airwebstudio.satoppy.com</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://kobo.satoppy.com/">
+            <strong>便利ツール制作工房</strong>
+            <small>kobo.satoppy.com</small>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
